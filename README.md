@@ -1,4 +1,4 @@
-# Sistema de Control Escolar
+# Sistema de Control Escolar - Héctor Contreras
 
 Proyecto desarrollado con Laravel para la gestión básica de un sistema escolar.
 
