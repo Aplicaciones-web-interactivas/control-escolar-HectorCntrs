@@ -3,8 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
+use App\Models\Grupo;
+use App\Models\Materia;
 
-class horario extends Model
+class Horario extends Model
 {
     protected $table = 'horarios';
 
@@ -29,6 +32,6 @@ class horario extends Model
 
     public function maestro()
     {
-        return $this->belongsTo(Maestro::class, 'maestro_id');
+        return $this->belongsTo(User::class, 'maestro_id');
     }
 }

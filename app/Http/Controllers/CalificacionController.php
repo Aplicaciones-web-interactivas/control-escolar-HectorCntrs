@@ -4,13 +4,18 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Calificacion;
+use App\Models\Materia;
+use App\Models\User;
 
 class CalificacionController extends Controller
 {
     public function index()
     {
         $calificaciones = Calificacion::with(['alumno', 'materia'])->get();
-        return response()->json($calificaciones);
+        $alumnos = User::where('rol', 'alumno')->get();
+        $materias = Materia::all();
+
+        return view('calificaciones', compact('calificaciones', 'alumnos', 'materias'));
     }
 
     public function store(Request $request)
@@ -21,14 +26,12 @@ class CalificacionController extends Controller
             'calificacion' => 'required'
         ]);
 
-        $calificacion = Calificacion::create([
+        Calificacion::create([
             'alumno_id' => $request->alumno_id,
             'materia_id' => $request->materia_id,
             'calificacion' => $request->calificacion
         ]);
 
-        return response()->json([
-            'data' => $calificacion
-        ]);
+        return redirect('/calificaciones')->with('success', 'Calificación guardada correctamente');
     }
 }

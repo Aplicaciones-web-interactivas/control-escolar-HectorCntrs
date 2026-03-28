@@ -6,23 +6,18 @@ use Illuminate\Http\Request;
 use App\Models\Horario;
 use App\Models\Grupo;
 use App\Models\Materia;
-use App\Models\Maestro;
+use App\Models\User;
 
 class HorarioController extends Controller
 {
     public function index()
     {
         $horarios = Horario::with(['grupo', 'materia', 'maestro'])->get();
-        return view('horarios.index', compact('horarios'));
-    }
-
-    public function create()
-    {
         $grupos = Grupo::all();
         $materias = Materia::all();
-        $maestros = Maestro::all();
+        $maestros = User::where('rol', 'maestro')->get();
 
-        return view('horarios.create', compact('grupos', 'materias', 'maestros'));
+        return view('horarios', compact('horarios', 'grupos', 'materias', 'maestros'));
     }
 
     public function store(Request $request)

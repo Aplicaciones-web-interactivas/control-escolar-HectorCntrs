@@ -10,12 +10,7 @@ class GrupoController extends Controller
     public function index()
     {
         $grupos = Grupo::all();
-        return view('grupos.index', compact('grupos'));
-    }
-
-    public function create()
-    {
-        return view('grupos.create');
+        return view('grupos', compact('grupos'));
     }
 
     public function store(Request $request)
@@ -30,6 +25,6 @@ class GrupoController extends Controller
             'grado' => $request->grado
         ]);
 
-        return redirect('/grupos')->with('success');
+        return redirect('/grupos')->with('success', 'Grupo guardado correctamente');
     }
 }

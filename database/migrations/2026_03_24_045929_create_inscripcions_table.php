@@ -14,7 +14,7 @@ return new class extends Migration
             $table->unsignedBigInteger('grupo_id');
             $table->timestamps();
 
-            $table->foreign('alumno_id')->references('id')->on('alumnos')->onDelete('cascade');
+            $table->foreign('alumno_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('grupo_id')->references('id')->on('grupos')->onDelete('cascade');
         });
     }

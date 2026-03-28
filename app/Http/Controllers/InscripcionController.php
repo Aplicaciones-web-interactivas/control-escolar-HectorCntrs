@@ -4,13 +4,18 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Inscripcion;
+use App\Models\Grupo;
+use App\Models\User;
 
 class InscripcionController extends Controller
 {
     public function index()
     {
         $inscripciones = Inscripcion::with(['alumno', 'grupo'])->get();
-        return response()->json($inscripciones);
+        $alumnos = User::where('rol', 'alumno')->get();
+        $grupos = Grupo::all();
+
+        return view('inscripciones', compact('inscripciones', 'alumnos', 'grupos'));
     }
 
     public function store(Request $request)
@@ -20,14 +25,11 @@ class InscripcionController extends Controller
             'grupo_id' => 'required'
         ]);
 
-        $inscripcion = Inscripcion::create([
+        Inscripcion::create([
             'alumno_id' => $request->alumno_id,
             'grupo_id' => $request->grupo_id
         ]);
 
-        return response()->json([
-            'message' => 'Inscripción guardada correctamente',
-            'data' => $inscripcion
-        ]);
+        return redirect('/inscripciones')->with('success', 'Inscripción guardada correctamente');
     }
 }

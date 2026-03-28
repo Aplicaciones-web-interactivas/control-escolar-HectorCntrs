@@ -14,8 +14,8 @@ return new class extends Migration
             $table->unsignedBigInteger('materia_id');
             $table->float('calificacion');
             $table->timestamps();
-            $table->foreign('alumno_id')->references('id')->on('users');
-            $table->foreign('materia_id')->references('id')->on('materias');
+            $table->foreign('alumno_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('materia_id')->references('id')->on('materias')->onDelete('cascade');
         });
     }
 

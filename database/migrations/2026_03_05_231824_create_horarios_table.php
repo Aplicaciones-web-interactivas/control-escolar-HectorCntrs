@@ -6,26 +6,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('horarios', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('materia_id')->constrained();
+            $table->unsignedBigInteger('grupo_id');
+            $table->unsignedBigInteger('materia_id');
             $table->unsignedBigInteger('maestro_id');
-            $table->foreign('maestro_id')->references('id')->on('users');
             $table->string('dia');
             $table->time('hora_inicio');
             $table->time('hora_fin');
             $table->timestamps();
+
+            $table->foreign('grupo_id')->references('id')->on('grupos')->onDelete('cascade');
+            $table->foreign('materia_id')->references('id')->on('materias')->onDelete('cascade');
+            $table->foreign('maestro_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('horarios');
